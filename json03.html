@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VANS Official Store</title>
+  <style>
+    /* ==========================================================================
+       1. GLOBAL RESET & BASE STYLES
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "맑은 고딕", "Pretendard", Arial, sans-serif;
+      color: #111111;
+      line-height: 1.4;
+      background-color: #ffffff;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      display: block;
+    }
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      outline: none;
+    }
+
+    /* ==========================================================================
+       2. COMMON LAYOUT & BUTTONS
+       ========================================================================== */
+    .container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .section-title {
+      font-size: 26px;
+      font-weight: 900;
+      text-align: center;
+      margin: 70px 0 35px;
+      letter-spacing: 0.5px;
+    }
+    .btn-black {
+      display: inline-block;
+      background-color: #000000;
+      color: #ffffff;
+      padding: 10px 24px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAVIGATION
+       ========================================================================== */
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+      font-size: 11px;
+      color: #777777;
+      padding: 10px 20px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .main-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      border-bottom: 1px solid #eeeeee;
+    }
+    .main-header .logo img {
+      width: 100px;
+      height: auto;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      list-style: none;
+    }
+    .nav-menu .sale {
+      color: #e50014;
+    }
+    .search-box {
+      border-bottom: 1px solid #000000;
+      padding: 4px 8px;
+    }
+    .search-box input {
+      border: none;
+      outline: none;
+      font-size: 13px;
+    }
+
+    /* ==========================================================================
+       4. HERO BANNER
+       ========================================================================== */
+    .hero-banner {
+      width: 100%;
+      background-color: #e6522c;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner img {
+      width: 100%;
+      height: auto;
+    }
+
+    /* ==========================================================================
+       5. 3-COLUMN FEATURE CARDS
+       ========================================================================== */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .feature-card {
+      text-align: center;
+    }
+    .feature-card .img-wrap {
+      background-color: #f4f4f4;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+    }
+    .feature-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 16px 0 6px;
+    }
+    .feature-card p {
+      font-size: 12px;
+      color: #666666;
+      margin-bottom: 14px;
+    }
+
+    /* ==========================================================================
+       6. 4-COLUMN PRODUCT GRID (NEW & TRENDING / JUST FOR YOU - 311x311)
+       ========================================================================== */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 311px);
+      gap: 20px;
+      justify-content: center;
+    }
+    .product-card {
+      width: 311px;
+      text-align: center;
+      position: relative;
+    }
+    .product-card .img-wrap {
+      width: 311px;
+      height: 311px;
+      background-color: #f6f5f0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .product-card .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover .img-wrap img {
+      transform: scale(1.05);
+    }
+    .product-card .like-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-size: 18px;
+      color: #111111;
+      z-index: 4;
+    }
+
+    /* QUICK VIEW 기본 숨김 & 호버 시 슬라이드 업 */
+    .product-card .quick-view {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 46px;
+      background-color: rgba(34, 34, 34, 0.95);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      z-index: 3;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(100%);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .product-card:hover .quick-view {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .product-card .quick-view:hover {
+      background-color: #000000;
+    }
+
+    .product-card .badge {
+      color: #e50014;
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 14px;
+    }
+    .product-card .name {
+      font-size: 12px;
+      margin: 5px 0 3px;
+      font-weight: 600;
+      color: #222222;
+      line-height: 1.35;
+    }
+    .product-card .price {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       7. LIFESTYLE STORY GRID
+       ========================================================================== */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 50px;
+    }
+    .story-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+    .story-card .caption {
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* ==========================================================================
+       8. 하단 동적 로딩 섹션 (요청하신 NEW & TRENDING / vans3.json 연동 스타일)
+       ========================================================================== */
+    .bottom-dynamic-section {
+      width: 100%;
+      background-color: #f7f6f2;
+      padding: 60px 0 80px;
+      margin-top: 70px;
+    }
+    .bottom-dynamic-section .section-title-wrap {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+    .bottom-dynamic-section .section-title-wrap .sub-badge {
+      display: inline-block;
+      color: #c8102e;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .bottom-dynamic-section .section-title-wrap .sub-badge::before,
+    .bottom-dynamic-section .section-title-wrap .sub-badge::after {
+      content: "—";
+      margin: 0 4px;
+    }
+    .bottom-dynamic-section .section-title-wrap h3 {
+      font-size: 26px;
+      font-weight: 900;
+      margin-bottom: 6px;
+      color: #111111;
+      text-transform: uppercase;
+    }
+    .bottom-dynamic-section .section-title-wrap p {
+      font-size: 14px;
+      color: #666666;
+    }
+    .bottom-dynamic-section .section-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin: 30px 0 40px;
+    }
+
+    /* 하단 동적 로딩 카드 스타일 */
+    .bottom-card {
+      width: 270px;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    .bottom-card .img-box {
+      width: 100%;
+      height: 270px;
+      background-color: #eae8e1;
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bottom-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .bottom-card:hover img {
+      transform: scale(1.05);
+    }
+    .bottom-card .desc {
+      font-size: 12px;
+      color: #e50014;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .bottom-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .bottom-card .price {
+      font-size: 14px;
+      font-weight: 800;
+      color: #000000;
+    }
+    .bottom-btn-wrap {
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       9. FOOTER SECTION
+       ========================================================================== */
+    .main-footer {
+      width: 100%;
+      background-color: #222222;
+      color: #a0a0a0;
+      font-size: 12px;
+      line-height: 1.6;
+      padding: 50px 0 60px;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 35px;
+    }
+    .footer-nav-wrap {
+      display: flex;
+      gap: 80px;
+    }
+    .footer-col h4,
+    .footer-social h4 {
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li {
+      margin-bottom: 6px;
+    }
+    .footer-col ul li a {
+      color: #999999;
+      font-size: 11px;
+    }
+    .footer-col ul li a:hover {
+      color: #ffffff;
+    }
+    .social-icons {
+      display: flex;
+      gap: 8px;
+    }
+    .social-icons a {
+      width: 28px;
+      height: 28px;
+      background-color: #3a3a3a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background-color 0.2s ease;
+    }
+    .social-icons a:hover {
+      background-color: #555555;
+    }
+    .footer-bottom {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-top: 1px solid #333333;
+      padding-top: 30px;
+      font-size: 11px;
+      color: #777777;
+    }
+    .footer-logo {
+      flex-shrink: 0;
+      margin-right: 35px;
+    }
+    .footer-logo img {
+      width: 85px;
+      height: auto;
+      display: block;
+      mix-blend-mode: screen;
+    }
+    .footer-info {
+      flex: 1;
+      padding-right: 20px;
+    }
+    .footer-info p {
+      margin-bottom: 4px;
+    }
+    .footer-info span {
+      display: inline-block;
+      margin-right: 12px;
+    }
+    .footer-info .btn-cert {
+      color: #999999;
+      text-decoration: underline;
+    }
+    .footer-info .copyright {
+      margin-top: 10px;
+      color: #666666;
+    }
+    .footer-escrow {
+      text-align: right;
+      min-width: 200px;
+    }
+    .footer-escrow a {
+      color: #999999;
+      text-decoration: underline;
+    }
+    .footer-escrow .escrow-desc {
+      margin-top: 4px;
+      font-size: 10px;
+      color: #666666;
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       10. FLOATING ASIDE
+       ========================================================================== */
+    .floating-aside {
+      position: fixed;
+      right: 15px;
+      bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      z-index: 999;
+    }
+    .float-btn.cart {
+      background-color: #c8102e;
+      color: #ffffff;
+      padding: 8px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    .side-nav-box {
+      display: flex;
+      flex-direction: column;
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+    .side-nav-box .side-btn {
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .side-nav-box .side-btn:last-child {
+      border-bottom: none;
+    }
+    .side-nav-box .side-btn:hover {
+      background-color: #f7f7f7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 최상단 유틸리티 링크 바 -->
+  <div class="top-bar">
+    <a href="#">VANS MEMBERS</a>
+    <a href="#">로그인</a>
+    <a href="#">장바구니 (0)</a>
+    <a href="#">주문/배송조회</a>
+    <a href="#">매장안내</a>
+    <a href="#">고객센터</a>
+  </div>
+
+  <!-- 2. 메인 헤더 & 네비게이션 -->
+  <header class="main-header">
+    <div class="logo">
+      <a href="#"><img src="img/VANS/13.png" alt="VANS"></a>
+    </div>
+    <ul class="nav-menu">
+      <li><a href="#">NEW</a></li>
+      <li><a href="#">SHOES</a></li>
+      <li><a href="#">CLOTHING</a></li>
+      <li><a href="#">ACCESSORIES</a></li>
+      <li><a href="#">KIDS</a></li>
+      <li><a href="#">VANS PREMIUM</a></li>
+      <li><a href="#">SHOP BY SPORTS</a></li>
+      <li><a href="#" class="sale">SALE</a></li>
+    </ul>
+    <div class="search-box">
+      <input type="text" placeholder="Search...">
+    </div>
+  </header>
+
+  <!-- 3. 메인 히어로 배너 -->
+  <section class="hero-banner">
+    <img src="img/VANS/silder-2.png" alt="Back To Skool">
+  </section>
+
+  <!-- 본문 컨테이너 -->
+  <div class="container">
+
+    <!-- 4. 3열 프로모션 카드 섹션 -->
+    <section class="feature-grid">
+      <div class="feature-card">
+        <div class="img-wrap"><img src="img/VANS/14.jpg" alt="The Old Skool Souvenir"></div>
+        <h3>THE OLD SKOOL SOUVENIR</h3>
+        <p>헤리티지에 더해진 정교한 디테일</p>
+        <a href="#" class="btn-black">구매하기</a>
+      </div>
+      <div class="feature-card">
+        <div class="img-wrap"><img src="img/VANS/15.jpg" alt="Core Authentic"></div>
+        <h3>CORE AUTHENTIC</h3>
+        <p>오리지널 캔버스 슈즈, 클래식의 재해석</p>
+        <a href="#" class="btn-black">구매하기</a>
+      </div>
+      <div class="feature-card">
+        <div class="img-wrap"><img src="img/VANS/16.jpg" alt="Vans Crosspath"></div>
+        <h3>VANS CROSSPATH</h3>
+        <p>스타일과 익스플로러의 결합</p>
+        <a href="#" class="btn-black">구매하기</a>
+      </div>
+    </section>
+
+    <!-- 5. 상단 NEW & TRENDING (311x311 고정 그리드) -->
+    <section>
+      <h2 class="section-title">NEW &amp; TRENDING</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="img-wrap">
+            <button class="like-btn" type="button" aria-label="위시리스트">♡</button>
+            <img src="img/VANS/03.jpg" alt="반스 프리미엄 올드스쿨 36 수베니어">
+            <div class="quick-view">QUICK VIEW</div>
+          </div>
+          <p class="badge">NEW ARRIVAL · HOT</p>
+          <p class="name">반스 프리미엄 올드스쿨 36 수베니어</p>
+          <p class="price">189,000 원</p>
+        </div>
+
+        <div class="product-card">
+          <div class="img-wrap">
+            <button class="like-btn" type="button" aria-label="위시리스트">♡</button>
+            <img src="img/VANS/02.jpg" alt="스케이트 하프 캡 와플컵 에비센">
+            <div class="quick-view">QUICK VIEW</div>
+          </div>
+          <p class="badge">NEW ARRIVAL</p>
+          <p class="name">스케이트 하프 캡 와플컵 에비센</p>
+          <p class="price">169,000 원</p>
+        </div>
+
+        <div class="product-card">
+          <div class="img-wrap">
+            <button class="like-btn" type="button" aria-label="위시리스트">♡</button>
+            <img src="img/VANS/01.jpg" alt="반스 프리미엄 어센틱 이즈 헤어리 스웨이드">
+            <div class="quick-view">QUICK VIEW</div>
+          </div>
+          <p class="badge">NEW ARRIVAL</p>
+          <p class="name">반스 프리미엄 어센틱 이즈 헤어리 스웨이드</p>
+          <p class="price">115,000 원</p>
+        </div>
+
+        <div class="product-card">
+          <div class="img-wrap">
+            <button class="like-btn" type="button" aria-label="위시리스트">♡</button>
+            <img src="img/VANS/04.jpg" alt="반스 프리미엄 어센틱 이즈 헤어리 스웨이드">
+            <div class="quick-view">QUICK VIEW</div>
+          </div>
+          <p class="badge">NEW ARRIVAL</p>
+          <p class="name">반스 프리미엄 어센틱 이즈 헤어리 스웨이드</p>
+          <p class="price">115,000 원</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. JUST FOR YOU (추천 상품) -->
+    <section>
+      <h2 class="section-title">JUST FOR YOU</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="img-wrap">
+            <img src="img/VANS/05.jpg" alt="반스 프리미엄 올드스쿨 36 볼트">
+            <div class="quick-view">QUICK VIEW</div>
+          </div>
+          <p class="name">반스 프리미엄 올드스쿨 36 볼트</p>
+          <p class="price">115,000 원</p>
+        </div>
+        <div class="product-card">
+          <div class="img-wrap">
+            <img src="img/VANS/06.jpg" alt="반스 프리미엄 어센틱 44 레더/스웨이드">
+            <div class="quick-view">QUICK VIEW</div>
+          </div>
+          <p class="name">반스 프리미엄 어센틱 44 레더/스웨이드</p>
+          <p class="price">115,000 원</p>
+        </div>
+        <div class="product-card">
+          <div class="img-wrap">
+            <img src="img/VANS/07.jpg" alt="스케이트 하프 캡 92 에센셜 패키지">
+            <div class="quick-view">QUICK VIEW</div>
+          </div>
+          <p class="name">스케이트 하프 캡 92 에센셜 패키지</p>
+          <p class="price">115,000 원</p>
+        </div>
+        <div class="product-card">
+          <div class="img-wrap">
+            <img src="img/VANS/08.jpg" alt="반스 프리미엄 어센틱 44 클래식">
+            <div class="quick-view">QUICK VIEW</div>
+          </div>
+          <p class="name">반스 프리미엄 어센틱 44 클래식</p>
+          <p class="price">115,000 원</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 라이프스타일 스토리 포토 그리드 -->
+    <section class="story-grid">
+      <div class="story-card">
+        <img src="img/VANS/09.jpg" alt="Story 1">
+        <p class="caption">슈베니어</p>
+      </div>
+      <div class="story-card">
+        <img src="img/VANS/10.jpg" alt="Story 2">
+        <p class="caption">반스 엔지니어</p>
+      </div>
+      <div class="story-card">
+        <img src="img/VANS/11.jpg" alt="Story 3">
+        <p class="caption">서핑 라이프</p>
+      </div>
+      <div class="story-card">
+        <img src="img/VANS/12.jpg" alt="Story 4">
+        <p class="caption">스케이트 인터뷰</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==========================================================================
+       8. 하단 동적 로딩 섹션 (요청하신 vans3.json 연동 영역)
+       ========================================================================== -->
+  <section class="bottom-dynamic-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="sub-badge">업데이트</span>
+        <h3>NEW &amp; TRENDING</h3>
+        <p>반스의 새로운 컬렉션을 만나보세요.</p>
+      </div>
+
+      <!-- JSON 데이터가 삽입될 그리드 -->
+      <div class="section-grid" id="productBox"></div>
+
+      <div class="bottom-btn-wrap">
+        <a href="#" class="btn-black">더 알아보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FOOTER SECTION -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-nav-wrap">
+          <div class="footer-col">
+            <h4>ABOUT</h4>
+            <ul>
+              <li><a href="#">반스에 대하여</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>SHOPPING</h4>
+            <ul>
+              <li><a href="#">회원가입</a></li>
+              <li><a href="#">주문/배송 조회</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>LEGAL</h4>
+            <ul>
+              <li><a href="#">이용약관</a></li>
+              <li><a href="#"><strong>개인정보처리방침</strong></a></li>
+              <li><a href="#">청소년 보호정책</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-social">
+          <h4>FOLLOW VANS</h4>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="icon-facebook">f</i></a>
+            <a href="#" aria-label="Instagram"><i class="icon-instagram">📷</i></a>
+            <a href="#" aria-label="Pinterest"><i class="icon-pinterest">P</i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-logo">
+          <img src="img/VANS/WHITE_LOGO.svg" alt="VANS">
+        </div>
+        <div class="footer-info">
+          <p>
+            <span>유한회사 브이에프코리아</span>
+            <span>대표: 심재철</span>
+            <span>등록번호: 220-88-65643</span>
+            <span>통신판매업신고번호: 2013-서울강남-02918호 <a href="#" class="btn-cert">[사업자정보확인]</a></span>
+          </p>
+          <p>
+            <span>서울특별시 강남구 강남대로 652, 14, 15층</span>
+            <span>개인정보보호책임자: 심재철</span>
+            <span><strong>고객센터(평일 09:00 ~ 18:00) 1522-1882</strong></span>
+            <span>이메일: Vanskr_online@vfc.com</span>
+          </p>
+          <p class="copyright">
+            ©유한회사 브이에프코리아. All Rights Reserved. California Transparency in Supply Chain Act of 2010
+          </p>
+        </div>
+        <div class="footer-escrow">
+          <p>소비자피해 보증보험 <a href="#">[가입확인]</a></p>
+          <p class="escrow-desc">안전거래를 위해 현금 결제 시 구매안전서비스를 적용하고 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 10. 우측 플로팅 퀵 버튼 -->
+  <aside class="floating-aside">
+    <a href="#" class="float-btn cart" aria-label="장바구니">🛒<span class="count">(0)</span></a>
+    <div class="side-nav-box">
+      <button type="button" class="side-btn share" aria-label="공유하기">🔗</button>
+      <button type="button" class="side-btn top" aria-label="상단 이동" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">▲</button>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       11. 하단 vans3.json 비동기 호출 스크립트
+       ========================================================================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("./json/vans3.json")
+        .then(res => {
+          if (!res.ok) {
+            throw new Error(`HTTP 에러! 상태코드: ${res.status}`);
+          }
+          return res.json();
+        })
+        .then(data => {
+          const box = document.getElementById("productBox");
+          if (box) {
+            box.innerHTML = data.map(item => `
+              <a href="#">
+                <div class="bottom-card">
+                  <div class="img-box">
+                    <img src="${item.main_img || item.img_src}" 
+                         alt="${item.name || item.title}" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/270x270/f6f5f0/111111?text=VANS';">
+                  </div>
+                  <p class="desc">${item.description || item.category || ''}</p>
+                  <h4>${item.name || item.title}</h4>
+                  ${item.price ? `<p class="price">${Number(item.price).toLocaleString()} 원</p>` : ''}
+                </div>
+              </a>
+            `).join("");
+          }
+        })
+        .catch(err => {
+          console.error("데이터 로드 실패:", err);
+        });
+    });
+  </script>
+
+</body>
+</html>

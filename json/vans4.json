@@ -1,0 +1,78 @@
+{
+  "vansNews": {
+    "subTitle": "업데이트",
+    "title": "VANS NEWS",
+    "items": [
+      {
+        "id": 1,
+        "imgSrc": "img/VANS/news_01.jpg",
+        "title": "반스, 스트리트 브랜드 코스츠(COSTS)와 협업한 '드래곤 보트' 컬렉션 공개",
+        "category": "COLLABORATION",
+        "link": "#"
+      },
+      {
+        "id": 2,
+        "imgSrc": "img/VANS/news_02.jpg",
+        "title": "OTW 바이 반스, 네이버후드와 협업한 '어센틱 44' 컬렉션 공개",
+        "category": "OTW BY VANS",
+        "link": "#"
+      },
+      {
+        "id": 3,
+        "imgSrc": "img/VANS/news_03.jpg",
+        "title": "반스, 케이팝 데몬 헌터스와 협업한 '골든 컬렉션' 공개",
+        "category": "COLLABORATION",
+        "link": "#"
+      },
+      {
+        "id": 4,
+        "imgSrc": "img/VANS/news_04.jpg",
+        "title": "반스, 베이프와 협업한 뉴스쿨 컬렉션 공개",
+        "category": "COLLABORATION",
+        "link": "#"
+      }
+    ],
+    "moreButtonText": "더 알아보기",
+    "moreButtonLink": "#"
+  },
+  "footer": {
+    "navGroups": [
+      {
+        "title": "ABOUT",
+        "links": [
+          { "name": "반스에 대하여", "url": "#" }
+        ]
+      },
+      {
+        "title": "SHOPPING",
+        "links": [
+          { "name": "회원가입", "url": "#" },
+          { "name": "주문/배송 조회", "url": "#" }
+        ]
+      },
+      {
+        "title": "LEGAL",
+        "links": [
+          { "name": "이용약관", "url": "#" },
+          { "name": "개인정보처리방침", "url": "#" },
+          { "name": "청소년 보호정책", "url": "#" }
+        ]
+      }
+    ],
+    "social": {
+      "title": "FOLLOW VANS",
+      "channels": ["facebook", "instagram", "pinterest"]
+    },
+    "companyInfo": {
+      "companyName": "브이에프코리아 유한회사",
+      "ceo": "김주성",
+      "bizNum": "220-88-65643",
+      "mailOrderNum": "2013-서울강남-02918호",
+      "address": "서울특별시 강남구 테헤란로 652, 14, 15층",
+      "privacyOfficer": "심재철",
+      "csCenter": "고객센터(평일 09:00 - 18:00) 1522-1882",
+      "email": "Vanskr_online@vfc.com",
+      "copyright": "©브이에프코리아 유한회사. All Rights Reserved. California Transparency in Supply Chain Act of 2010"
+    }
+  }
+}

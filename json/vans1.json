@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "니코 초어 캔버스 자켓",
+    "price": 195000,
+    "main_img": "img/VANS/05.jpg"
+  },
+  {
+    "id": 2,
+    "name": "반스 프리미엄 어센틱 44 컴뱃",
+    "price": 135000,
+    "main_img": "img/VANS/06.jpg"
+  },
+  {
+    "id": 3,
+    "name": "반스 프리미엄 모크 로우 포니 헤어",
+    "price": 159000,
+    "main_img": "img/VANS/07.jpg"
+  },
+  {
+    "id": 4,
+    "name": "와일더 백팩",
+    "price": 155000,
+    "main_img": "img/VANS/08.jpg"
+  }
+]

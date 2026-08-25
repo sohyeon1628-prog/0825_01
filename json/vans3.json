@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "img_src": "img/VANS/17.jpg",
+    "title": "반스, 스트리트 브랜드 코스츠(COSTS)와 협업한 '드래곤 보트' 컬렉션 공개",
+    "category": "COLLABORATION",
+    "link": "#"
+  },
+  {
+    "id": 2,
+    "img_src": "img/VANS/18.jpg",
+    "title": "OTW 바이 반스, 네이버후드와 협업한 '어센틱 44' 컬렉션 공개",
+    "category": "OTW BY VANS",
+    "link": "#"
+  },
+  {
+    "id": 3,
+    "img_src": "img/VANS/19.jpg",
+    "title": "반스, 케이팝 데몬 헌터스와 협업한 '골든 컬렉션' 공개",
+    "category": "COLLABORATION",
+    "link": "#"
+  },
+  {
+    "id": 4,
+    "img_src": "img/VANS/20.jpg",
+    "title": "반스, 베이프와 협업한 뉴스쿨 컬렉션 공개",
+    "category": "COLLABORATION",
+    "link": "#"
+  }
+] 

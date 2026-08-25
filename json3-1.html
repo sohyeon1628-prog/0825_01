@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VANS Official Store - News</title>
+  <style>
+    /* ============================================================
+       1. Reset & Base Styles
+    ============================================================ */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Pretendard", Arial, sans-serif;
+      color: #111111;
+      background-color: #f7f6f2; /* 연베이지 배경 */
+      line-height: 1.4;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    img {
+      display: block;
+    }
+
+    /* ============================================================
+       2. VANS NEWS Layout
+    ============================================================ */
+    .news-section {
+      width: 100%;
+      padding: 60px 0 80px;
+    }
+    .news-container {
+      max-width: 1304px; /* 311px * 4 + 20px * 3 */
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 타이틀 영역 */
+    .news-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .news-header .sub-badge {
+      display: inline-block;
+      color: #c8102e; /* 반스 레드 */
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      position: relative;
+    }
+    .news-header .sub-badge::before,
+    .news-header .sub-badge::after {
+      content: "—";
+      margin: 0 4px;
+    }
+    .news-header .section-title {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #111111;
+      text-transform: uppercase;
+    }
+
+    /* 4열 뉴스 카드 그리드 */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 45px;
+    }
+    .news-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 1:1 정사각형 썸네일 박스 */
+    .news-card .img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background-color: #eae8e1;
+    }
+    .news-card .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .news-card:hover .img-wrap img {
+      transform: scale(1.04);
+    }
+
+    /* [오류 수정 완료] 2줄 말줄임 표준 및 벤더 속성 */
+    .news-card .desc {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #111111;
+      margin: 14px 0 6px;
+      min-height: 36px;
+      
+      /* 다중 행 말줄임 표준 문법 세트 */
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2; /* 최신 표준 속성 추가 */
+      overflow: hidden;
+      text-overflow: ellipsis; /* 말줄임표(...) 추가 */
+    }
+
+    /* 카테고리 태그 */
+    .news-card .category {
+      font-size: 11px;
+      font-weight: 800;
+      color: #888888;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* 더 알아보기 중앙 버튼 */
+    .news-btn-wrap {
+      text-align: center;
+    }
+    .news-btn-wrap .btn-more {
+      display: inline-block;
+      background-color: #000000;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 13px 44px;
+      letter-spacing: 0.5px;
+      border: 1px solid #000000;
+      transition: background-color 0.2s ease;
+      cursor: pointer;
+    }
+    .news-btn-wrap .btn-more:hover {
+      background-color: #333333;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="news-section">
+    <div class="news-container">
+      <!-- 상단 헤더 -->
+      <div class="news-header">
+        <span class="sub-badge">업데이트</span>
+        <h2 class="section-title">VANS NEWS</h2>
+      </div>
+
+      <!-- 데이터가 삽입될 컨테이너 -->
+      <div class="news-grid" id="newsGrid"></div>
+
+      <!-- 하단 더 알아보기 버튼 -->
+      <div class="news-btn-wrap">
+        <a href="#" class="btn-more">더 알아보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HTML 내장 데이터 및 렌더링 스크립트
+  ============================================================ -->
+  <script>
+    // 1. 내장 데이터 (vans3.json 데이터셋)
+    const newsData = [
+      {
+        id: 1,
+        img_src: "img/VANS/17.jpg",
+        title: "반스, 스트리트 브랜드 코스츠(COSTS)와 협업한 '드래곤 보트' 컬렉션 공개",
+        category: "COLLABORATION",
+        link: "#"
+      },
+      {
+        id: 2,
+        img_src: "img/VANS/18.jpg",
+        title: "OTW 바이 반스, 네이버후드와 협업한 '어센틱 44' 컬렉션 공개",
+        category: "OTW BY VANS",
+        link: "#"
+      },
+      {
+        id: 3,
+        img_src: "img/VANS/19.jpg",
+        title: "반스, 케이팝 데몬 헌터스와 협업한 '골든 컬렉션' 공개",
+        category: "COLLABORATION",
+        link: "#"
+      },
+      {
+        id: 4,
+        img_src: "img/VANS/20.jpg",
+        title: "반스, 베이프와 협업한 뉴스쿨 컬렉션 공개",
+        category: "COLLABORATION",
+        link: "#"
+      }
+    ];
+
+    // 2. 화면 렌더링
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("newsGrid");
+
+      grid.innerHTML = newsData.map((item) => `
+        <article class="news-card">
+          <a href="${item.link}">
+            <div class="img-wrap">
+              <img src="${item.img_src}" 
+                   alt="${item.title}" 
+                   onerror="this.onerror=null; this.src='https://placehold.co/311x311/eae8e1/111111?text=VANS+NEWS';">
+            </div>
+            <p class="desc">${item.title}</p>
+            <span class="category">${item.category}</span>
+          </a>
+        </article>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

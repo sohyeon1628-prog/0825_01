@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "신상품",
+    "description": "",
+    "main_img": "img/VANS/09.jpg"
+  },
+  {
+    "id": 2,
+    "name": "반스 클래식",
+    "description": "",
+    "main_img": "img/VANS/10.jpg"
+  },
+  {
+    "id": 3,
+    "name": "여름 아이템",
+    "description": "",
+    "main_img": "img/VANS/11.jpg"
+  },
+  {
+    "id": 4,
+    "name": "스케이트 컬렉션",
+    "description": "",
+    "main_img": "img/VANS/12.jpg"
+  }
+]

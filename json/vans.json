@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "반스 프리미엄 올드스쿨 36 수베니어",
+    "description": "NEW ARRIVAL HOT",
+    "price": 189000,
+    "main_img": "img/VANS/03.jpg"
+  },
+  {
+    "id": 2,
+    "name": "스케이트 하프 캡 와플컵 에비센",
+    "description": "NEW ARRIVAL",
+    "price": 169000,
+    "main_img": "img/VANS/02.jpg"
+  },
+  {
+    "id": 3,
+    "name": "반스 프리미엄 어센틱 이즈 헤어리 스웨이드",
+    "description": "NEW ARRIVAL",
+    "price": 115000,
+    "main_img": "img/VANS/01.jpg"
+  },
+  {
+    "id": 4,
+    "name": "반스 프리미엄 어센틱 이즈 헤어리 스웨이드",
+    "description": "NEW ARRIVAL",
+    "price": 115000,
+    "main_img": "img/VANS/04.jpg"
+  }
+]
